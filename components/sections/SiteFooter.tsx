@@ -88,6 +88,13 @@ export default function SiteFooter() {
         <div className="container-x flex flex-col gap-1 py-6 text-[0.9375rem] text-muted sm:flex-row sm:justify-between">
           <p>© 2026 Shepherd&apos;s Old Field Market</p>
           {!IS_LIVE && <p>Concept preview by Lee Enterprises Unlimited.</p>}
+          <p>
+            Built and operated by{" "}
+            <a href="https://leeenterprisesunlimited.com" target="_blank" rel="noopener" className="underline underline-offset-4">
+              Lee Enterprises Unlimited
+            </a>
+            .
+          </p>
         </div>
       </div>
     </footer>
