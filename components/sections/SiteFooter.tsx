@@ -3,7 +3,7 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import Wordmark from "../Wordmark";
 import { BrudergartenHours, MarketHours } from "../HoursTable";
 import { FacebookIcon, InstagramIcon } from "../ui/SocialIcons";
-import { ADDRESS_LINE, BUSINESS, IS_LIVE, MAPS_URL } from "@/lib/business";
+import { ADDRESS_LINE, BUSINESS, MAPS_URL } from "@/lib/business";
 
 const QUICK = [
   { href: "/#shops", label: "Shops" },
@@ -87,7 +87,6 @@ export default function SiteFooter() {
       <div className="border-t border-line">
         <div className="container-x flex flex-col gap-1 py-6 text-[0.9375rem] text-muted sm:flex-row sm:justify-between">
           <p>© 2026 Shepherd&apos;s Old Field Market</p>
-          {!IS_LIVE && <p>Concept preview by Lee Enterprises Unlimited.</p>}
           <p className="sm:pr-16">
             Built and operated by{" "}
             <a href="https://leeenterprisesunlimited.com" target="_blank" rel="noopener" className="underline underline-offset-4">
