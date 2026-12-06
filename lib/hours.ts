@@ -1,6 +1,8 @@
 // Market and Brudergarten hours, plus every "what is open right now" calculation.
 // All logic runs in America/New_York, whatever timezone the visitor's device is in.
 
+import { computeLive, type Live, type LiveConfig, type LiveSpan } from "./live";
+
 export const TZ = "America/New_York";
 
 export type Span = { open: number; close: number } | null; // minutes from local midnight; close can pass 1440 (after midnight)
@@ -73,63 +75,36 @@ export function formatSpan(span: Span): string {
   return span ? `${formatTime(span.open)} to ${formatTime(span.close)}` : "Closed";
 }
 
-/** The next day (after today) the market opens, as a label like "Tuesday" or "tomorrow". */
-function nextOpening(weekday: number): { label: string; span: NonNullable<Span> } {
-  for (let i = 1; i <= 7; i++) {
-    const wd = (weekday + i) % 7;
-    const span = MARKET_HOURS[wd];
-    if (span) return { label: i === 1 ? "tomorrow" : WEEKDAYS[wd], span };
-  }
-  throw new Error("Market has no opening day");
-}
+/**
+ * Days the market and/or Brudergarten close outside the weekly pattern (holidays, private events).
+ * "YYYY-MM-DD" in New York. Leave empty until the owners confirm dates: nothing here is ever guessed.
+ * Example: { date: "2026-12-25", market: true, brudergarten: true }
+ */
+export const HOLIDAY_CLOSURES: { date: string; market: boolean; brudergarten: boolean }[] = [];
 
-export type MarketStatus = {
-  state: "open" | "later" | "closed";
-  /** Big line on the hang tag, e.g. "OPEN NOW" */
-  headline: string;
-  /** Small line on the hang tag, e.g. "until 7 PM" */
-  detail: string;
-  /** Short line for the nav pill */
-  pill: string;
+const toLive = (t: Record<number, Span>): LiveSpan[] => [0, 1, 2, 3, 4, 5, 6].map((wd) => (t[wd] ? [t[wd]!.open, t[wd]!.close] : null));
+
+/** The one config every live value is computed from, on the server, in tests and in the inline head script. */
+export const LIVE_CONFIG: LiveConfig = {
+  market: toLive(MARKET_HOURS),
+  brudergarten: toLive(BRUDERGARTEN_HOURS),
+  closures: HOLIDAY_CLOSURES,
 };
 
+const closedOn = (iso: string, kind: "market" | "brudergarten") => HOLIDAY_CLOSURES.some((c) => c.date === iso && c[kind]);
+
+export const live = (date: Date) => computeLive(date.getTime(), LIVE_CONFIG);
+
+export type MarketStatus = Live["market"];
+
 export function marketStatus(date: Date): MarketStatus {
-  const { weekday, minutes } = nyParts(date);
-  const today = MARKET_HOURS[weekday];
-  if (today && minutes >= today.open && minutes < today.close) {
-    const until = formatTime(today.close);
-    return { state: "open", headline: "Open now", detail: `until ${until}`, pill: `Open now until ${until}` };
-  }
-  if (today && minutes < today.open) {
-    return {
-      state: "later",
-      headline: "Open today",
-      detail: formatSpan(today),
-      pill: `Opens today at ${formatTime(today.open)}`,
-    };
-  }
-  const next = nextOpening(weekday);
-  const when = `${next.label === "tomorrow" ? "tomorrow" : next.label} ${formatTime(next.span.open)}`;
-  return {
-    state: "closed",
-    headline: today ? "Closed now" : "Closed today",
-    detail: `Opens ${when}`,
-    pill: `Opens ${when}`,
-  };
+  return live(date).market;
 }
 
 /** Is Brudergarten pouring right now? Handles the Friday and Saturday 1 AM close. */
 export function brudergartenOpen(date: Date): { open: boolean; until?: string } {
-  const { weekday, minutes } = nyParts(date);
-  const yesterday = BRUDERGARTEN_HOURS[(weekday + 6) % 7];
-  if (yesterday && yesterday.close > 1440 && minutes < yesterday.close - 1440) {
-    return { open: true, until: formatTime(yesterday.close) };
-  }
-  const today = BRUDERGARTEN_HOURS[weekday];
-  if (today && minutes >= today.open && minutes < today.close) {
-    return { open: true, until: formatTime(today.close) };
-  }
-  return { open: false };
+  const b = live(date).brudergarten;
+  return b.state === "open" ? { open: true, until: b.until! } : { open: false };
 }
 
 export type DayInfo = {
@@ -156,15 +131,16 @@ export function dayInfo(year: number, month: number, day: number, offsetFromToda
   const d = addDays(year, month, day, 0);
   const label =
     offsetFromToday === 0 ? "Today" : offsetFromToday === 1 ? "Tomorrow" : WEEKDAYS[d.weekday];
+  const iso = `${d.year}-${String(d.month).padStart(2, "0")}-${String(d.day).padStart(2, "0")}`;
   return {
-    iso: `${d.year}-${String(d.month).padStart(2, "0")}-${String(d.day).padStart(2, "0")}`,
+    iso,
     ...d,
     label,
     shortLabel: offsetFromToday === 0 ? "Today" : WEEKDAYS_SHORT[d.weekday],
     dateLabel: `${MONTHS_SHORT[d.month - 1]} ${d.day}`,
     longLabel: `${WEEKDAYS[d.weekday]}, ${MONTHS[d.month - 1]} ${d.day}`,
-    market: MARKET_HOURS[d.weekday],
-    brudergarten: BRUDERGARTEN_HOURS[d.weekday],
+    market: closedOn(iso, "market") ? null : MARKET_HOURS[d.weekday],
+    brudergarten: closedOn(iso, "brudergarten") ? null : BRUDERGARTEN_HOURS[d.weekday],
   };
 }
 
