@@ -33,7 +33,7 @@ function Tile({
     <article className={`board lift group flex flex-col overflow-hidden rounded-[8px] ${strip ? "md:flex-row" : ""} ${className}`}>
       <Pic photo={photo} sizes={sizes} zoom className={`rounded-none ${frame}`} />
       <div
-        className={`flex flex-1 flex-col gap-4 border-t border-line ${
+        className={`flex flex-col gap-4 border-t border-line ${big ? "" : "flex-1"} ${
           big
             ? "p-6 sm:flex-row sm:items-end sm:justify-between sm:p-8"
             : strip

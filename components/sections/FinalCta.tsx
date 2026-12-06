@@ -22,7 +22,7 @@ export default function FinalCta() {
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgba(21,16,12,0.94)_0%,rgba(21,16,12,0.82)_38%,rgba(21,16,12,0.45)_70%,rgba(21,16,12,0.2)_100%)] md:bg-[linear-gradient(to_right,rgba(21,16,12,0.92)_0%,rgba(21,16,12,0.78)_42%,rgba(21,16,12,0.25)_75%,rgba(21,16,12,0.05)_100%)]"
+            className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgba(21,16,12,0.95)_0%,rgba(21,16,12,0.9)_55%,rgba(21,16,12,0.55)_80%,rgba(21,16,12,0.25)_100%)] md:bg-[linear-gradient(to_right,rgba(21,16,12,0.92)_0%,rgba(21,16,12,0.78)_42%,rgba(21,16,12,0.25)_75%,rgba(21,16,12,0.05)_100%)]"
           />
           <div className="flex min-h-[460px] flex-col justify-end px-6 py-10 sm:px-10 sm:py-14 md:min-h-[520px] md:max-w-[42rem] md:justify-center lg:px-14">
             <p className="eyebrow mb-4 !text-amber">22725 Duke Street, Leonardtown</p>

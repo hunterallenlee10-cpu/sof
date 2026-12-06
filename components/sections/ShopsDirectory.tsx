@@ -184,7 +184,7 @@ export default function ShopsDirectory({ headingAs = "h2" }: { headingAs?: "h1" 
         )}
 
         <p className="mt-6 font-display text-xl font-semibold">
-          {LISTED_LINE}. New makers join all the time, so stop in and see the rest of the {SHOP_CLAIM}.
+          {LISTED_LINE}. New makers join all the time, so stop in and meet the rest.
         </p>
       </div>
     </section>

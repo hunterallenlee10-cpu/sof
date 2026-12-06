@@ -8,10 +8,10 @@ import { PHOTOS } from "@/lib/photos";
 /** An event as a paper ticket: a stub with the day, a perforation, the details. */
 function Ticket({ stub, icon: Icon, title, children }: { stub: string; icon: LucideIcon; title: string; children: React.ReactNode }) {
   return (
-    <li className="ticket grid grid-cols-[5.5rem_minmax(0,1fr)] sm:grid-cols-[7rem_minmax(0,1fr)]">
+    <li className="ticket grid grid-cols-[6.25rem_minmax(0,1fr)] sm:grid-cols-[7rem_minmax(0,1fr)]">
       <div className="ticket-stub flex flex-col items-center justify-center gap-2 px-2 py-5 text-center">
         <Icon aria-hidden="true" className="size-5 text-brick" strokeWidth={1.5} />
-        <span className="font-display text-[1.0625rem] leading-[1.05] font-bold">{stub}</span>
+        <span className="font-display text-[0.875rem] leading-[1.1] font-bold sm:text-[1.0625rem]">{stub}</span>
       </div>
       <div className="px-5 py-5 sm:px-6">
         <h3 className="t-h3">{title}</h3>
@@ -41,19 +41,21 @@ export default function HolidayBand({ headingAs = "h2" }: { headingAs?: "h1" | "
 
         <div className="head-gap grid items-start gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
           {/* In season: the countdown, like a flip calendar on the shop counter */}
-          <div className="season-xmas">
+          <div className="season-xmas pb-12">
             <div className="relative mx-auto max-w-[440px]">
               <figure className="polaroid rotate-[1.5deg]">
                 <Pic photo={PHOTOS.countdown} sizes="(min-width: 1024px) 420px, 88vw" ratio="16 / 10" className="rounded-[2px]" />
-                <figcaption className="px-1 pt-2.5 font-display text-[1.0625rem] font-semibold">The real one, in the front window</figcaption>
+                <figcaption className="max-w-[48%] px-1 pt-2.5 pb-1 font-display text-[1.0625rem] leading-tight font-semibold">
+                  The real one, in the front window
+                </figcaption>
               </figure>
-              <div className="relative z-10 mx-auto -mt-6 w-[86%] -rotate-1 rounded-[10px] bg-ink p-2 text-cream shadow-lift">
+              <div className="absolute -right-2 -bottom-12 z-10 w-[56%] -rotate-2 rounded-[10px] bg-ink p-2 text-cream shadow-lift sm:-right-6">
                 <div className="flip relative overflow-hidden rounded-[6px] bg-[#2a251f] px-4 pt-5 pb-4 text-center">
                   <span aria-hidden="true" className="absolute inset-x-0 top-1/2 h-px bg-black/60" />
-                  <span className="block font-display text-[4.5rem] leading-none font-bold tabular-nums sm:text-[5.5rem]">
+                  <span className="block font-display text-[3.5rem] leading-none font-bold tabular-nums sm:text-[4.5rem]">
                     <LiveText k="xn" />
                   </span>
-                  <span className="mt-2 block text-[0.9375rem] font-semibold tracking-[0.08em] text-chalk/85 uppercase">
+                  <span className="mt-2 block text-[0.75rem] font-semibold tracking-[0.08em] text-chalk/85 uppercase sm:text-[0.8125rem]">
                     <LiveText k="xl" />
                   </span>
                 </div>

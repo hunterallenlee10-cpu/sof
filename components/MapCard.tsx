@@ -25,7 +25,7 @@ export default function MapCard({ className = "", dark = false }: { className?: 
           />
         ) : (
           <>
-            <Pic photo={PHOTOS.storefront} sizes="(min-width: 1024px) 560px, 100vw" className="absolute inset-0 rounded-none" />
+            <Pic photo={PHOTOS.storefront} sizes="(min-width: 1024px) 560px, 100vw" className="h-full rounded-none" />
             <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/10 to-transparent" />
             <button
               type="button"

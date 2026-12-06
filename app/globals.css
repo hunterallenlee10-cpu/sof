@@ -767,8 +767,8 @@ details.acc[open]::details-content {
   border-radius: 8px;
   transition: transform var(--dur-2) var(--ease-out);
   mask:
-    radial-gradient(circle 9px at 5.5rem 0, transparent 98%, #000) top / 100% 51% no-repeat,
-    radial-gradient(circle 9px at 5.5rem 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;
+    radial-gradient(circle 9px at 6.25rem 0, transparent 98%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle 9px at 6.25rem 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;
 }
 @media (min-width: 640px) {
   .ticket {
