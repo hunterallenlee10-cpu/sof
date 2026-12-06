@@ -10,7 +10,7 @@ import FinalCta from "@/components/sections/FinalCta";
 export const metadata: Metadata = pageMeta({
   title: "Brudergarten Beer Garden in Leonardtown, MD | 20 Taps, Trivia, Karaoke",
   description:
-    "Brudergarten Beer Garden behind Shepherd's Old Field Market: 20 taps of local craft beer, flights and cocktails, Snookball and cornhole, trivia Wednesdays and karaoke Thursdays.",
+    "Brudergarten, the beer garden behind SOF Market in Leonardtown: 20 taps, flights and cocktails, Snookball and cornhole, trivia Wednesdays, karaoke Thursdays.",
   path: "/brudergarten",
 });
 

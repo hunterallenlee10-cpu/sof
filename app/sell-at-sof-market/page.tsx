@@ -9,7 +9,7 @@ import LumberyardStory from "@/components/sections/LumberyardStory";
 export const metadata: Metadata = pageMeta({
   title: "Sell at SOF Market | Vendor Spaces in Leonardtown, MD",
   description:
-    "Have a unique product? A few vendor spaces are open at Shepherd's Old Field Market in Leonardtown, MD, for makers, artists and new small businesses. Email MarketingSOFMarket@gmail.com.",
+    "Have a unique product? A few vendor spaces are open at Shepherd's Old Field Market in Leonardtown, MD, for makers, artists and new small businesses.",
   path: "/sell-at-sof-market",
 });
 

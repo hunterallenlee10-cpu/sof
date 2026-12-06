@@ -71,7 +71,15 @@ export default function EatAndDrink({ headingAs = "h2" }: { headingAs?: "h1" | "
               as={Sub}
               name="Bowl 29"
               copy="Fusion bowls, made to order."
-              media={<Pic photo={PHOTOS.bowl} zoom sizes="(min-width: 1024px) 200px, (min-width: 640px) 22vw, 40vw" className="h-full" />}
+              media={
+                // Not yet confirmed as a Bowl 29 dish, so it is captioned generically (Needs from owner).
+                <figure className="relative h-full">
+                  <Pic photo={PHOTOS.bowl} zoom sizes="(min-width: 1024px) 200px, (min-width: 640px) 22vw, 40vw" className="h-full" />
+                  <figcaption className="absolute bottom-1.5 left-1.5 rounded-[3px] bg-cream/95 px-1.5 py-0.5 text-[0.6875rem] leading-tight font-medium">
+                    From the market&apos;s kitchens
+                  </figcaption>
+                </figure>
+              }
             >
               <PlanButton prefill={{ reasons: ["lunch"] }} className="link-arrow mt-3">
                 Plan lunch <ArrowRight aria-hidden="true" className="nudge size-4" strokeWidth={1.75} />

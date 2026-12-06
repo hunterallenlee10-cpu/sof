@@ -9,7 +9,7 @@ import FinalCta from "@/components/sections/FinalCta";
 export const metadata: Metadata = pageMeta({
   title: "Local Shops A to Z in Leonardtown, MD | Shepherd's Old Field Market",
   description:
-    "Browse the local makers, boutiques and small businesses at Shepherd's Old Field Market on Duke Street in Leonardtown, MD. Gifts, decor, sweets and Southern Maryland finds.",
+    "Local makers, boutiques and small businesses at Shepherd's Old Field Market on Duke Street, Leonardtown, MD. Gifts, decor, sweets and Southern Maryland finds.",
   path: "/shops",
 });
 

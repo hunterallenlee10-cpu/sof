@@ -9,7 +9,7 @@ import FinalCta from "@/components/sections/FinalCta";
 export const metadata: Metadata = pageMeta({
   title: "Events in Leonardtown, MD: Trivia, Karaoke, First Friday | SOF Market",
   description:
-    "What's on at Shepherd's Old Field Market: First Friday Weekend Sales at select shops, trivia Wednesdays 7 to 9 PM and karaoke Thursdays at Brudergarten, Leonardtown.",
+    "First Friday Weekend Sales at select shops, trivia Wednesdays 7 to 9 PM and karaoke Thursdays at Brudergarten. What's on at SOF Market, Leonardtown, MD.",
   path: "/events",
 });
 

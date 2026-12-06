@@ -9,7 +9,7 @@ import FinalCta from "@/components/sections/FinalCta";
 export const metadata: Metadata = pageMeta({
   title: "Lunch, Coffee and Craft Beer in Leonardtown, MD | SOF Market",
   description:
-    "Botanic Deli and Cafe, Bowl 29 and Juice Buzz inside Shepherd's Old Field Market, and Brudergarten Beer Garden out back. Lunch and drinks on Duke Street, Leonardtown.",
+    "Botanic Deli and Cafe, Bowl 29 and Juice Buzz inside Shepherd's Old Field Market, and Brudergarten Beer Garden out back, on Duke Street in Leonardtown.",
   path: "/eat-and-drink",
 });
 
