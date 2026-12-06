@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Menu, Navigation, Phone, X } from "lucide-react";
 import Wordmark from "../Wordmark";
+import HomeLink from "../HomeLink";
 import OpenNowPill from "../live/OpenNowPill";
 import PlanButton from "../PlanButton";
 import { BUSINESS, MAPS_URL } from "@/lib/business";
@@ -59,9 +60,9 @@ export default function SiteHeader() {
     // The hairline and shadow come from a CSS scroll-driven animation in globals.css: no scroll listener.
     <header className="site-header sticky top-0 z-40">
       <div className="container-x flex h-16 items-center gap-4">
-        <Link href="/" className="-ml-1 inline-flex min-h-11 items-center px-1 text-[1.375rem]">
+        <HomeLink className="-ml-1 inline-flex min-h-11 items-center px-1 text-[1.375rem]">
           <Wordmark />
-        </Link>
+        </HomeLink>
 
         <nav aria-label="Main" className="ml-2 hidden lg:block xl:ml-6">
           <ul className="flex items-center">
