@@ -1,9 +1,42 @@
 // Every photo on the site. All are the market's own, from its website and Facebook page.
-// Alt text is written from the photo map. `crop` = object-position that hides the burned-in
-// shop name at the bottom when our own caption sits nearby.
+// Files are cropped by scripts/crop-images.mjs so no burned-in shop name, "SOF|MARKET" mark or logo stamp
+// can show in any frame. Static imports give Next the intrinsic size and a blur placeholder for each,
+// so nothing ever appears as an empty box while it loads.
+import type { StaticImageData } from "next/image";
+
+import storefront from "@/assets/photos/01-storefront-SOF-MARKET-sign-butterfly-mural-BEST.webp";
+import atrium from "@/assets/photos/02-interior-atrium-two-floors-flag-balcony.webp";
+import booth from "@/assets/photos/03-booth-one-of-a-kind-seashore-creations-french-doors.webp";
+import bayLeather from "@/assets/photos/04-bay-leather-hats-belts-wall.webp";
+import spoiledPet from "@/assets/photos/05-spoiled-pet-wall-brick-floor.webp";
+import julias from "@/assets/photos/06-julias-asian-store-snack-shelves.webp";
+import crab from "@/assets/photos/07-crab-sea-glass-art-framed.webp";
+import comics from "@/assets/photos/08-comic-books-spinner-racks.webp";
+import katelyns from "@/assets/photos/09-katelyns-custom-creations-fabric-albums.webp";
+import navyOreos from "@/assets/photos/10-black-point-chocolate-navy-oreos.webp";
+import cookies from "@/assets/photos/11-cakes-by-amanda-frankenstein-cookies.webp";
+import bracelets from "@/assets/photos/12-leather-flower-bracelets.webp";
+import chickens from "@/assets/photos/13-ceramic-chickens-farmhouse-decor.webp";
+import kidsBooks from "@/assets/photos/14-kids-books-shelf.webp";
+import countdown from "@/assets/photos/15-christmas-countdown-sign.webp";
+import beerGardenYard from "@/assets/photos/16-beer-garden-yard-autumn-bunting.webp";
+import snookball from "@/assets/photos/17-brudergarten-snookball-turf-yard.webp";
+import picnic from "@/assets/photos/18-brudergarten-picnic-tables-umbrellas.webp";
+import taps from "@/assets/photos/19-brudergarten-tap-wall.webp";
+import flight from "@/assets/photos/20-brudergarten-beer-flight.webp";
+import pretzel from "@/assets/photos/21-brudergarten-bavarian-pretzel-beer-cheese.webp";
+import cocktail from "@/assets/photos/22-brudergarten-cocktail-on-bar.webp";
+import sandwich from "@/assets/photos/24-botanic-roast-beef-sandwich-chips.webp";
+import soup from "@/assets/photos/25-botanic-soup-and-panini.webp";
+import salad from "@/assets/photos/26-botanic-salad-bowl.webp";
+import bowl from "@/assets/photos/27-bowl-ramen-egg-roasted-corn.webp";
+import barber from "@/assets/photos/28-olde-towne-barbershop-door.webp";
+import tattoo from "@/assets/photos/29-ribshot-tattoo-neon-sign.webp";
+import guitar from "@/assets/photos/30-leonardtown-music-hollowbody-guitar.webp";
+import spaceAvailable from "@/assets/photos/31-space-available-vendor-sign.webp";
 
 export type Photo = {
-  src: string;
+  src: StaticImageData;
   width: number;
   height: number;
   alt: string;
@@ -11,111 +44,52 @@ export type Photo = {
   pos?: string;
 };
 
-const p = (file: string, width: number, height: number, alt: string, pos?: string): Photo => ({
-  src: `/images/${file}.webp`,
-  width,
-  height,
-  alt,
-  pos,
-});
-
-const TOP = "50% 18%"; // keeps the burned-in name in the bottom 15 to 20 percent out of a cover crop
+const p = (src: StaticImageData, alt: string, pos?: string): Photo => ({ src, width: src.width, height: src.height, alt, pos });
 
 export const PHOTOS = {
   storefront: p(
-    "01-storefront-SOF-MARKET-sign-butterfly-mural-BEST",
-    1284,
-    936,
-    "The front of Shepherd's Old Field Market on Duke Street: SOF MARKET lettering on the facade, a black timber porch with string lights and the carved market sign, and a rainbow butterfly mural on the cream wall",
+    storefront,
+    "The front of Shepherd's Old Field Market on Duke Street in Leonardtown: SOF MARKET lettering on the facade, a black timber porch hung with string lights, and a rainbow butterfly mural on the cream wall",
     "40% 50%",
   ),
   atrium: p(
-    "02-interior-atrium-two-floors-flag-balcony",
-    1100,
-    1207,
-    "Inside the market from the upper level: a large American flag hangs in the two-story atrium above the booths, with the balcony and upstairs shopfronts around it",
+    atrium,
+    "Inside the market from the upstairs balcony: a large American flag hangs in the two-story atrium over the booths, with shopfronts on both floors",
+    "50% 30%",
   ),
   booth: p(
-    "03-booth-one-of-a-kind-seashore-creations-french-doors",
-    866,
-    868,
-    "A booth built like a little cottage, with a tin roof, open white French doors and shelves inside, at One of a Kind Seashore Creations",
-    TOP,
+    booth,
+    "One of a Kind Seashore Creations, a booth built like a little cottage with a tin roof and open white French doors, on the market's brick floor",
   ),
-  bayLeather: p("04-bay-leather-hats-belts-wall", 866, 868, "Bay Leather's wall of leather cowboy and outback hats, belts, carved wallets and painted coin purses", TOP),
-  spoiledPet: p(
-    "05-spoiled-pet-wall-brick-floor",
-    866,
-    868,
-    "The Spoiled Pet: Christmas dog sweaters, leashes in every colour, bandanas and toys above a red brick floor",
-    TOP,
-  ),
-  julias: p(
-    "06-julias-asian-store-snack-shelves",
-    866,
-    868,
-    "Julia's Asian Store: a carved cherry blossom sign over shelves of Pocky, mochi and Japanese snacks",
-    TOP,
-  ),
-  crab: p("07-crab-sea-glass-art-framed", 866, 868, "Framed glass art of a Maryland blue crab in sea glass colours", "50% 40%"),
-  comics: p("08-comic-books-spinner-racks", 866, 868, "Vintage comic books on a black rack and an oak spinner rack, on a brick floor", TOP),
-  katelyns: p(
-    "09-katelyns-custom-creations-fabric-albums",
-    866,
-    868,
-    "Handmade fabric covered albums with lace and ruffles from Katelyn's Custom Creations",
-    "50% 30%",
-  ),
-  navyOreos: p(
-    "10-black-point-chocolate-navy-oreos",
-    866,
-    868,
-    "Black Point Chocolate dipped Oreos with yellow NAVY drizzle and gold stars, labelled gluten free",
-    "50% 35%",
-  ),
-  cookies: p(
-    "11-cakes-by-amanda-frankenstein-cookies",
-    866,
-    868,
-    "Cakes by Amanda monster sugar cookies, each one individually wrapped",
-    TOP,
-  ),
-  bracelets: p("12-leather-flower-bracelets", 866, 868, "Hand painted leather flower bracelets and cuffs, with a ladybug on a leaf", TOP),
-  chickens: p("13-ceramic-chickens-farmhouse-decor", 866, 868, "Black and white ceramic hens and a red rose dish on a reclaimed wood shelf", "50% 40%"),
-  kidsBooks: p("14-kids-books-shelf", 865, 868, "A shelf of colourful children's books", "50% 35%"),
-  countdown: p(
-    "15-christmas-countdown-sign-47-days",
-    864,
-    868,
-    "The market's Christmas Countdown sign in a Santa hat, hanging in the front window",
-    "50% 40%",
-  ),
-  beerGardenYard: p(
-    "16-beer-garden-yard-autumn-bunting",
-    648,
-    868,
-    "The Brudergarten yard seen through a web of string lights, with autumn trees and red, yellow and black bunting",
-    "50% 30%",
-  ),
-  snookball: p("17-brudergarten-snookball-turf-yard", 792, 600, "Snookball on the Brudergarten turf yard: giant pool ball footballs, a wood fence and pennants"),
-  picnic: p("18-brudergarten-picnic-tables-umbrellas", 805, 605, "Wooden picnic tables under navy umbrellas on the Brudergarten patio"),
-  taps: p("19-brudergarten-tap-wall", 811, 608, "A row of tap handles on white tile at the Brudergarten bar, with spirits on the shelf above"),
-  flight: p("20-brudergarten-beer-flight", 960, 640, "A flight of four beers on a chalk labelled paddle at Brudergarten"),
-  pretzel: p("21-brudergarten-bavarian-pretzel-beer-cheese", 960, 640, "A Bavarian pretzel with beer cheese at Brudergarten"),
-  cocktail: p("22-brudergarten-cocktail-on-bar", 960, 640, "An iced amber cocktail on the Brudergarten bar"),
-  badminton: p("23-brudergarten-badminton-turf-small", 456, 343, "Badminton rackets, a soccer ball and a beer on the Brudergarten turf"),
-  sandwich: p("24-botanic-roast-beef-sandwich-chips", 1000, 1000, "A roast beef sandwich with chips from Botanic Deli and Cafe"),
-  soup: p("25-botanic-soup-and-panini", 1000, 959, "Broccoli cheddar soup and a pressed panini from Botanic Deli and Cafe"),
-  salad: p("26-botanic-salad-bowl", 1000, 948, "A fresh salad bowl with sprouts, avocado and chickpeas from Botanic Deli and Cafe"),
+  bayLeather: p(bayLeather, "Bay Leather's wall of leather cowboy and outback hats above racks of belts, carved wallets and painted coin purses"),
+  spoiledPet: p(spoiledPet, "The Spoiled Pet: Christmas dog sweaters, leashes in every colour, bandanas and toys above the red brick floor"),
+  julias: p(julias, "Julia's Asian Store under its carved cherry blossom sign, with shelves of Pocky, mochi and Japanese snacks"),
+  crab: p(crab, "A Maryland blue crab made of sea glass, framed in weathered wood"),
+  comics: p(comics, "Vintage comic books on a black wire rack and an oak spinner rack"),
+  katelyns: p(katelyns, "Fabric covered photo albums with lace and ruffles from Katelyn's Custom Creations, lined up on a wooden shelf", "50% 40%"),
+  navyOreos: p(navyOreos, "Black Point Chocolates' chocolate dipped Oreos with yellow NAVY lettering and gold stars, labelled gluten free", "50% 40%"),
+  cookies: p(cookies, "Cakes by Amanda's Frankenstein and monster sugar cookies, each one individually wrapped"),
+  bracelets: p(bracelets, "Hand painted leather flower bracelets and cuffs in purple, pink and red, with a ladybug on a leaf"),
+  chickens: p(chickens, "Black and white ceramic hens and a red rose dish on a reclaimed wood shelf", "50% 55%"),
+  kidsBooks: p(kidsBooks, "A shelf of colourful children's picture books"),
+  countdown: p(countdown, "The top of the market's handmade Christmas Countdown sign, wearing a Santa hat, in the front window"),
+  beerGardenYard: p(beerGardenYard, "The Brudergarten yard behind the market seen through a web of string lights, with autumn trees and red, yellow and black bunting", "50% 45%"),
+  snookball: p(snookball, "Snookball on the Brudergarten turf: giant pool-ball footballs, a wooden fence and a row of pennants"),
+  picnic: p(picnic, "Wooden picnic tables under navy umbrellas on the Brudergarten gravel patio"),
+  taps: p(taps, "A row of tap handles on white tile at the Brudergarten bar, with spirits on the shelves above"),
+  flight: p(flight, "A flight of four Brudergarten beers, dark to golden, on a chalk-labelled paddle"),
+  pretzel: p(pretzel, "A salted Bavarian pretzel with a cup of beer cheese at Brudergarten", "35% 50%"),
+  cocktail: p(cocktail, "An iced amber cocktail with a black straw on the Brudergarten bar"),
+  sandwich: p(sandwich, "A roast beef and cheese sandwich on seeded bread with kettle chips, from Botanic Deli and Cafe", "50% 45%"),
+  soup: p(soup, "Broccoli cheddar soup with a pressed panini, from Botanic Deli and Cafe"),
+  salad: p(salad, "A fresh salad bowl with sprouts, avocado, tomatoes and chickpeas, from Botanic Deli and Cafe"),
   // DRAFT: confirm this is a Bowl 29 dish. Captioned only as "From the market's kitchens".
-  bowl: p("27-bowl-ramen-egg-roasted-corn", 865, 868, "A bowl with a jammy egg, charred corn, crispy chicken and green onion"),
-  barber: p("28-olde-towne-barbershop-door", 1536, 568, "The Olde Towne Barbershop entrance with a barber pole sign and an OPEN sign", "40% 50%"),
-  tattoo: p("29-ribshot-tattoo-neon-sign", 978, 720, "The Ribshot Tattoos neon sign"),
-  guitar: p("30-leonardtown-music-hollowbody-guitar", 633, 551, "A hollow body electric guitar on display at Leonardtown Music Service"),
+  bowl: p(bowl, "A bowl with a jammy soy egg, charred corn, crispy chicken and green onion"),
+  barber: p(barber, "The Olde Towne Barbershop door with a barber pole, a holiday wreath and an OPEN sign", "30% 50%"),
+  tattoo: p(tattoo, "The glowing Ribshot Tattoos neon sign with a rainbow ribcage"),
+  guitar: p(guitar, "A natural-finish hollow body electric guitar on display at Leonardtown Music Service", "50% 40%"),
   spaceAvailable: p(
-    "31-space-available-vendor-sign",
-    882,
-    868,
+    spaceAvailable,
     "The market's own sign: Space available. Do you have a unique product not already offered at SOF Market? Email MarketingSOFMarket@gmail.com for more information",
   ),
 } satisfies Record<string, Photo>;
