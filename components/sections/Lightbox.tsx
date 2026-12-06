@@ -6,7 +6,10 @@ import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { PHOTOS } from "@/lib/photos";
 import type { GalleryItem } from "@/lib/gallery";
 
-/** Full-screen photo viewer: arrow keys, swipe, Esc, focus kept inside. No animation. */
+/**
+ * Full-screen photo viewer. The photo grows out of its thumbnail (a shared-element View Transition, set up
+ * by Gallery), and moves between photos the same way. Arrow keys, swipe, Esc; focus stays inside.
+ */
 export default function Lightbox({
   items,
   index,
@@ -38,7 +41,7 @@ export default function Lightbox({
     if (e.key === "ArrowRight") go(1);
     if (e.key === "ArrowLeft") go(-1);
     if (e.key === "Tab" && ref.current) {
-      const els = Array.from(ref.current.querySelectorAll<HTMLElement>("button"));
+      const els = Array.from(ref.current.querySelectorAll<HTMLElement>("button")).filter((b) => b.offsetParent !== null);
       const first = els[0];
       const last = els[els.length - 1];
       if (e.shiftKey && document.activeElement === first) {
@@ -51,7 +54,8 @@ export default function Lightbox({
     }
   };
 
-  const btn = "inline-flex size-12 items-center justify-center rounded-full bg-cream text-ink hover:bg-board";
+  const btn =
+    "inline-flex size-12 items-center justify-center rounded-full bg-chalk/95 text-ink transition-[background-color,transform] hover:bg-chalk active:scale-95";
 
   return (
     <div
@@ -59,7 +63,7 @@ export default function Lightbox({
       role="dialog"
       aria-modal="true"
       aria-label={`Photo ${index + 1} of ${items.length}: ${item.caption}`}
-      className="on-dark fixed inset-0 z-[70] flex flex-col bg-ink text-cream"
+      className="on-dark fixed inset-0 z-[70] flex flex-col bg-night/97 text-chalk"
       onKeyDown={onKey}
       onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
       onTouchEnd={(e) => {
@@ -69,8 +73,8 @@ export default function Lightbox({
         touchX.current = null;
       }}
     >
-      <div className="flex items-center justify-between p-3 sm:p-5">
-        <p className="text-[0.9375rem] text-cream/80">
+      <div className="flex items-center justify-between p-3 pt-[max(0.75rem,env(safe-area-inset-top))] sm:p-5">
+        <p className="text-[0.9375rem] text-chalk/80 tabular-nums">
           {index + 1} / {items.length}
         </p>
         <button type="button" data-close className={btn} aria-label="Close photo" onClick={onClose}>
@@ -79,13 +83,13 @@ export default function Lightbox({
       </div>
       <div className="relative flex min-h-0 flex-1 items-center justify-center px-3 sm:px-20">
         <Image
-          key={photo.src}
+          key={item.key}
           src={photo.src}
           alt={photo.alt}
-          width={photo.width}
-          height={photo.height}
-          sizes="(min-width: 1024px) 900px, 100vw"
+          placeholder="blur"
+          sizes="(min-width: 1024px) 1000px, 100vw"
           className="h-auto max-h-full w-auto max-w-full rounded-[4px] object-contain"
+          style={{ viewTransitionName: "lightbox-photo" }}
         />
         <button type="button" className={`${btn} absolute top-1/2 left-3 -translate-y-1/2 max-sm:hidden sm:left-5`} aria-label="Previous photo" onClick={() => go(-1)}>
           <ChevronLeft aria-hidden="true" className="size-5" strokeWidth={1.5} />
@@ -94,7 +98,7 @@ export default function Lightbox({
           <ChevronRight aria-hidden="true" className="size-5" strokeWidth={1.5} />
         </button>
       </div>
-      <div className="flex items-center justify-between gap-4 p-4 sm:justify-center sm:p-6">
+      <div className="flex items-center justify-between gap-4 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:justify-center sm:p-6">
         <button type="button" className={`${btn} sm:hidden`} aria-label="Previous photo" onClick={() => go(-1)}>
           <ChevronLeft aria-hidden="true" className="size-5" strokeWidth={1.5} />
         </button>

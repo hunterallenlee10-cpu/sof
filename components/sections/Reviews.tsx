@@ -1,41 +1,55 @@
-import { Quote } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { BUSINESS } from "@/lib/business";
 
-// DRAFT: real figure as of Nov 11, 2026, refresh before launch.
-const STAT = "92% of 28 Facebook reviewers recommend SOF Market";
+// Refresh before launch: this was the figure on the market's Facebook page on Nov 11, 2026.
+const PCT = 92;
+const COUNT = 28;
 
-// Sample cards only. Replace with real Google or Facebook reviews (with permission) before launch.
-const SAMPLES = [
-  "Found a gift for everyone on my list, then stayed for a pretzel at Brudergarten.",
-  "Every booth is different. We stop in every few weeks and there is always something new.",
-  "Trivia Wednesday is our standing date night now.",
-];
-
+/** No review text is quoted until the owner sends real reviews with permission; the honest stat leads instead. */
 export default function Reviews() {
+  const r = 52;
+  const c = 2 * Math.PI * r;
   return (
     <section aria-labelledby="reviews-title" className="section-y border-t border-line">
       <div className="container-x">
-        <p className="eyebrow mb-3">What people say</p>
-        <h2 id="reviews-title" className="max-w-[48rem] text-[2rem] font-bold sm:text-[2.75rem]">
-          <span className="text-brick">92%</span> of 28 Facebook reviewers recommend SOF Market.
-        </h2>
-        <p className="sr-only">{STAT}</p>
-        <a href={BUSINESS.facebook} target="_blank" rel="noopener" className="link-u mt-3 inline-flex min-h-11 items-center text-muted">
-          Read the reviews on Facebook
-        </a>
-
-        <ul className="mt-10 grid gap-4 lg:grid-cols-3">
-          {SAMPLES.map((q, i) => (
-            <li key={i} className={`board flex flex-col rounded-[6px] p-6 ${i === 1 ? "lg:translate-y-6" : ""}`}>
-              <p className="border-b border-dashed border-brick/60 pb-3 text-[0.8125rem] leading-snug text-brick">
-                <span className="font-semibold">Sample review:</span> replace with real Google or Facebook reviews
-              </p>
-              <Quote aria-hidden="true" className="mt-5 size-6 text-brick" strokeWidth={1.5} />
-              <p className="mt-2 flex-1 font-display text-[1.375rem] leading-snug font-semibold">{q}</p>
-              <p className="mt-4 text-[0.9375rem] text-muted">Sample customer</p>
-            </li>
-          ))}
-        </ul>
+        <div className="paper relative grid items-center gap-8 overflow-hidden rounded-[10px] p-6 sm:p-10 md:grid-cols-[auto_minmax(0,1fr)] md:gap-12 lg:p-14">
+          <div className="relative mx-auto size-[168px] sm:size-[196px]" aria-hidden="true">
+            <svg viewBox="0 0 120 120" className="size-full -rotate-90">
+              <circle cx="60" cy="60" r={r} fill="none" stroke="var(--color-line)" strokeWidth="8" />
+              <circle
+                cx="60"
+                cy="60"
+                r={r}
+                fill="none"
+                stroke="var(--color-brick)"
+                strokeWidth="8"
+                strokeLinecap="round"
+                strokeDasharray={`${(c * PCT) / 100} ${c}`}
+              />
+            </svg>
+            <span className="absolute inset-0 flex flex-col items-center justify-center">
+              <span className="font-display text-[3rem] leading-none font-bold text-brick sm:text-[3.5rem]">{PCT}%</span>
+              <span className="mt-1 text-[0.8125rem] font-semibold tracking-[0.12em] text-muted uppercase">recommend</span>
+            </span>
+          </div>
+          <div>
+            <p className="eyebrow mb-4">What people say</p>
+            <h2 id="reviews-title" className="t-h2 max-w-[40rem]">
+              <span className="text-brick">{PCT}%</span> of {COUNT} Facebook reviewers recommend SOF Market.
+            </h2>
+            <p className="t-lead mt-4 max-w-[34rem] text-ink/80">Read what neighbours wrote, in their own words, on the market&apos;s Facebook page.</p>
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <a href={`${BUSINESS.facebook}/reviews`} target="_blank" rel="noopener" className="btn btn-primary">
+                Read reviews on Facebook <ArrowUpRight aria-hidden="true" className="nudge size-4" strokeWidth={1.75} />
+                <span className="sr-only">(opens in a new tab)</span>
+              </a>
+              <a href={BUSINESS.instagram} target="_blank" rel="noopener" className="link-u inline-flex min-h-11 items-center gap-1.5 font-semibold">
+                Follow along on Instagram <ArrowUpRight aria-hidden="true" className="size-4" strokeWidth={1.5} />
+                <span className="sr-only">(opens in a new tab)</span>
+              </a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );
