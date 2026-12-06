@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Mail, Phone } from "lucide-react";
 import Wordmark from "../Wordmark";
+import HomeLink from "../HomeLink";
 import MapCard from "../MapCard";
 import { BrudergartenHours, MarketHours } from "../HoursTable";
 import { FacebookIcon, InstagramIcon } from "../ui/SocialIcons";
@@ -21,9 +22,9 @@ export default function SiteFooter() {
     <footer id="site-footer" className="board border-t border-line pb-28 lg:pb-0 cv">
       <div className="container-x grid gap-10 pt-16 pb-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-14 lg:pt-20">
         <div>
-          <Link href="/" className="inline-flex min-h-11 items-center text-[1.75rem]">
+          <HomeLink className="inline-flex min-h-11 items-center text-[1.75rem]">
             <Wordmark />
-          </Link>
+          </HomeLink>
           <p className="mt-3 font-display text-xl font-semibold">{BUSINESS.welcome}</p>
           <p className="mt-2 text-muted">In the heart of Leonardtown, St. Mary&apos;s County.</p>
           <a
