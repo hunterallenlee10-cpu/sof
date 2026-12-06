@@ -43,10 +43,10 @@ export default function GiftTagCard({
 
         <p className="mt-6 text-[0.875rem] font-semibold">Shops that fit</p>
         <ul className="mt-2 flex flex-wrap gap-2">
-          {category.shops.map((name) => {
+          {category.shops.map((name, i) => {
             const id = shopId(name);
             return (
-              <li key={name}>
+              <li key={`${category.key}-${name}`} className="rise-in" style={{ animationDelay: `${60 + i * 45}ms` }}>
                 <a
                   href={`#${id}`}
                   onClick={(e) => {

@@ -8,7 +8,9 @@ import SiteHeader from "@/components/sections/SiteHeader";
 import SiteFooter from "@/components/sections/SiteFooter";
 import MobileBar from "@/components/MobileBar";
 import RouteScrollTop from "@/components/RouteScrollTop";
-import { BUSINESS, IS_LIVE, SITE_URL } from "@/lib/business";
+import { BUSINESS, INDEXABLE, SITE_URL } from "@/lib/business";
+import { LIVE_CONFIG } from "@/lib/hours";
+import { liveScript } from "@/lib/live";
 
 const zilla = Zilla_Slab({
   subsets: ["latin"],
@@ -36,7 +38,9 @@ export const metadata: Metadata = {
     locale: "en_US",
   },
   twitter: { card: "summary_large_image" },
-  robots: IS_LIVE ? { index: true, follow: true } : { index: false, follow: false },
+  // Indexing comes from the environment (lib/business.ts): previews never index. next.config.ts also sends
+  // X-Robots-Tag: noindex on every *.vercel.app host, so the production alias stays out of search too.
+  robots: INDEXABLE ? { index: true, follow: true } : { index: false, follow: false },
   formatDetection: { telephone: true, address: true, email: true },
 };
 
@@ -48,8 +52,15 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={`${zilla.variable} ${work.variable} antialiased`}>
-      <body className="min-h-dvh">
+    // The inline script below adds data- attributes and custom properties to <html> before first paint.
+    <html lang="en" data-scroll-behavior="smooth" className={`${zilla.variable} ${work.variable} antialiased`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: liveScript(LIVE_CONFIG) }} />
+      </head>
+      <body className="relative min-h-dvh">
+        {/* Sentinels for the quick bar and back-to-top button (IntersectionObserver, no scroll listeners). */}
+        <div id="sentinel-bar" aria-hidden="true" className="pointer-events-none absolute top-0 left-0 h-[60vh] w-px" />
+        <div id="sentinel-top" aria-hidden="true" className="pointer-events-none absolute top-0 left-0 h-[150vh] w-px" />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:rounded-md focus:bg-ink focus:px-4 focus:py-3 focus:text-cream"

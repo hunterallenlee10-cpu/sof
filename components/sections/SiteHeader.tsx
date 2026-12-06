@@ -1,33 +1,28 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Menu, Navigation, Phone, X } from "lucide-react";
 import Wordmark from "../Wordmark";
-import OpenNowPill from "../OpenNowPill";
+import OpenNowPill from "../live/OpenNowPill";
 import PlanButton from "../PlanButton";
 import { BUSINESS, MAPS_URL } from "@/lib/business";
 
 export const NAV_LINKS = [
-  { href: "/#shops", label: "Shops" },
+  { href: "/shops", label: "Shops" },
   { href: "/#gift-finder", label: "Gift Finder" },
-  { href: "/#eat-and-drink", label: "Eat and Drink" },
-  { href: "/#events", label: "Events" },
+  { href: "/eat-and-drink", label: "Eat and Drink" },
+  { href: "/brudergarten", label: "Brudergarten" },
+  { href: "/events", label: "Events" },
   { href: "/visit", label: "Visit" },
 ];
 
 export default function SiteHeader() {
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
   const burgerRef = useRef<HTMLButtonElement>(null);
   const sheetRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -60,23 +55,22 @@ export default function SiteHeader() {
   }, [open]);
 
   return (
-    <header
-      className={`sticky top-0 z-40 transition-[background-color,border-color] duration-200 ${
-        scrolled ? "border-b border-line bg-cream/85 backdrop-blur-md" : "border-b border-transparent bg-cream"
-      }`}
-    >
+    // Solid cream at every scroll position (it used to turn muddy over the dark Brudergarten band).
+    // The hairline and shadow come from a CSS scroll-driven animation in globals.css: no scroll listener.
+    <header className="site-header sticky top-0 z-40">
       <div className="container-x flex h-16 items-center gap-4">
         <Link href="/" className="-ml-1 inline-flex min-h-11 items-center px-1 text-[1.375rem]">
           <Wordmark />
         </Link>
 
-        <nav aria-label="Main" className="ml-4 hidden lg:block xl:ml-6">
-          <ul className="flex items-center gap-1">
+        <nav aria-label="Main" className="ml-2 hidden lg:block xl:ml-6">
+          <ul className="flex items-center">
             {NAV_LINKS.map((l) => (
               <li key={l.href}>
                 <Link
                   href={l.href}
-                  className="inline-flex min-h-11 items-center rounded-md px-2.5 text-[0.9375rem] font-medium whitespace-nowrap hover:text-brick"
+                  aria-current={pathname === l.href ? "page" : undefined}
+                  className="relative inline-flex min-h-11 items-center rounded-md px-2 text-[0.9375rem] font-medium whitespace-nowrap after:absolute after:inset-x-2 after:bottom-2 after:h-[2px] after:origin-left after:scale-x-0 after:rounded-full after:bg-brick after:transition-transform after:duration-200 hover:text-brick hover:after:scale-x-100 aria-[current=page]:text-brick aria-[current=page]:after:scale-x-100 xl:px-2.5"
                 >
                   {l.label}
                 </Link>
@@ -86,10 +80,10 @@ export default function SiteHeader() {
         </nav>
 
         <div className="ml-auto flex items-center gap-2 sm:gap-3">
-          <OpenNowPill className="hidden w-[12.75rem] sm:inline-flex lg:hidden xl:inline-flex" />
+          <OpenNowPill className="hidden w-[12.75rem] sm:inline-flex lg:hidden min-[1440px]:inline-flex" />
           <a
             href={BUSINESS.phoneHref}
-            className="hidden min-h-11 items-center gap-2 rounded-md px-2 font-semibold whitespace-nowrap hover:text-brick lg:inline-flex"
+            className="hidden min-h-11 items-center gap-2 rounded-md px-2 font-semibold whitespace-nowrap tabular-nums hover:text-brick xl:inline-flex"
           >
             <Phone aria-hidden="true" className="size-4" strokeWidth={1.5} />
             {BUSINESS.phoneDisplay}
@@ -98,7 +92,7 @@ export default function SiteHeader() {
           <button
             ref={burgerRef}
             type="button"
-            className="inline-flex size-11 items-center justify-center rounded-md border border-line bg-board lg:hidden"
+            className="inline-flex size-11 items-center justify-center rounded-md border border-line bg-paper transition-colors hover:border-ink lg:hidden"
             aria-label="Open menu"
             aria-expanded={open}
             aria-controls="mobile-menu"
@@ -116,7 +110,7 @@ export default function SiteHeader() {
           role="dialog"
           aria-modal="true"
           aria-label="Menu"
-          className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-cream lg:hidden"
+          className="fixed inset-0 z-50 flex flex-col overflow-y-auto overscroll-contain bg-cream lg:hidden"
         >
           <div className="container-x flex h-16 shrink-0 items-center justify-between">
             <span className="text-[1.375rem]">
@@ -124,7 +118,7 @@ export default function SiteHeader() {
             </span>
             <button
               type="button"
-              className="inline-flex size-11 items-center justify-center rounded-md border border-line bg-board"
+              className="inline-flex size-11 items-center justify-center rounded-md border border-line bg-paper"
               aria-label="Close menu"
               onClick={() => setOpen(false)}
             >
@@ -140,7 +134,8 @@ export default function SiteHeader() {
                     <Link
                       href={l.href}
                       onClick={() => setOpen(false)}
-                      className="flex min-h-16 items-center font-display text-[2rem] font-semibold hover:text-brick"
+                      aria-current={pathname === l.href ? "page" : undefined}
+                      className="flex min-h-15 items-center font-display text-[1.875rem] font-semibold hover:text-brick aria-[current=page]:text-brick"
                     >
                       {l.label}
                     </Link>

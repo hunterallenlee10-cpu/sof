@@ -1,13 +1,22 @@
 import type { MetadataRoute } from "next";
-import { IS_LIVE, SITE_URL } from "@/lib/business";
+import { SITE_URL } from "@/lib/business";
 
 // Last real content change for each page. Update when the page changes.
-const UPDATED = { home: "2026-11-11", visit: "2026-11-11" };
+const PAGES: { path: string; updated: string; freq: "weekly" | "monthly"; priority: number }[] = [
+  { path: "/", updated: "2026-12-06", freq: "weekly", priority: 1 },
+  { path: "/shops", updated: "2026-12-06", freq: "weekly", priority: 0.9 },
+  { path: "/visit", updated: "2026-12-06", freq: "monthly", priority: 0.9 },
+  { path: "/eat-and-drink", updated: "2026-12-06", freq: "monthly", priority: 0.8 },
+  { path: "/brudergarten", updated: "2026-12-06", freq: "weekly", priority: 0.8 },
+  { path: "/events", updated: "2026-12-06", freq: "weekly", priority: 0.8 },
+  { path: "/sell-at-sof-market", updated: "2026-12-06", freq: "monthly", priority: 0.6 },
+];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  if (!IS_LIVE) return []; // demo mode lists nothing
-  return [
-    { url: `${SITE_URL}/`, lastModified: new Date(UPDATED.home), changeFrequency: "weekly", priority: 1 },
-    { url: `${SITE_URL}/visit`, lastModified: new Date(UPDATED.visit), changeFrequency: "monthly", priority: 0.8 },
-  ];
+  return PAGES.map((p) => ({
+    url: `${SITE_URL}${p.path === "/" ? "/" : p.path}`,
+    lastModified: new Date(p.updated),
+    changeFrequency: p.freq,
+    priority: p.priority,
+  }));
 }

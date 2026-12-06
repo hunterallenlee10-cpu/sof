@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
 import { pageMeta } from "@/lib/seo";
-import { brudergartenSchema, faqSchema, graph, marketSchema } from "@/lib/schema";
+import { brudergartenSchema, faqSchema, graph, marketSchema, organizationSchema, websiteSchema } from "@/lib/schema";
+import EventsJsonLd from "@/components/EventsJsonLd";
 import Hero from "@/components/sections/Hero";
 import UnderOneRoof from "@/components/sections/UnderOneRoof";
 import GiftFinder from "@/components/GiftFinder/GiftFinder";
@@ -26,7 +27,8 @@ export const metadata: Metadata = pageMeta({ title: TITLE, description: DESCRIPT
 export default function Home() {
   return (
     <>
-      <JsonLd data={graph(marketSchema(), brudergartenSchema(), faqSchema())} />
+      <JsonLd data={graph(organizationSchema(), websiteSchema(), marketSchema(), brudergartenSchema(), faqSchema())} />
+      <EventsJsonLd />
       <Hero />
       <UnderOneRoof />
       <GiftFinder />

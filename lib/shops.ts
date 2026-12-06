@@ -124,3 +124,8 @@ export const SHOPS: Shop[] = [...SHOP_NAMES]
   });
 
 export const SHOP_LETTERS = Array.from(new Set(SHOPS.map((s) => s.letter)));
+
+/** The market's own claim, and the honest count of names we have so far. Both drive every count on the site. */
+export const SHOP_CLAIM = "90+";
+export const LISTED = SHOPS.length;
+export const LISTED_LINE = `${LISTED} of ${SHOP_CLAIM} shops listed so far`;

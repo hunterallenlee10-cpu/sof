@@ -8,8 +8,6 @@ export type GiftCategory = {
   label: string;
   line: string;
   photos: { key: PhotoKey; caption: string }[];
-  /** Shown instead of a photo when the market has not supplied one yet */
-  placeholder?: string;
   shops: string[];
 };
 
@@ -81,7 +79,6 @@ export const GIFT_CATEGORIES: GiftCategory[] = [
     label: "Self-Care",
     line: "Soaps, oils, beauty and reflexology.", // DRAFT: owner to confirm category tags and line
     photos: [],
-    placeholder: "Photo: self-care shops, from SOF Market",
     shops: ["Barclay Soap Co.", "Pressed Oils", "Reflexology with Ruth", "Amp Beauty", "Mystical Beauty"], // DRAFT: owner to confirm category tags
   },
   {

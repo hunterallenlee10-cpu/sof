@@ -57,3 +57,15 @@ export const SITE_URL = (
 ).replace(/\/$/, "");
 
 export const IS_LIVE = SITE_MODE === "live";
+
+/**
+ * Search engines may index the site only when all three hold:
+ * 1. NEXT_PUBLIC_SITE_MODE=live,
+ * 2. it is a production build (VERCEL_ENV=production on Vercel; any local build counts as production),
+ * 3. NEXT_PUBLIC_SITE_URL is a real domain, not *.vercel.app or localhost.
+ * Previews therefore never index, whatever their env. next.config.ts adds X-Robots-Tag: noindex for any
+ * *.vercel.app host as well, because a production deployment is also served on its vercel.app alias.
+ */
+const host = new URL(SITE_URL).hostname;
+const isProductionBuild = !process.env.VERCEL_ENV || process.env.VERCEL_ENV === "production";
+export const INDEXABLE = IS_LIVE && isProductionBuild && !/\.vercel\.app$/i.test(host) && host !== "localhost";
