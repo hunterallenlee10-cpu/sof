@@ -56,7 +56,7 @@ export default function Hero() {
         <div className="relative order-1 lg:order-2">
           <div className="relative mx-auto max-w-[640px] pb-[27%] lg:mr-0 lg:pb-[30%]">
             <figure
-              className="polaroid settle relative z-10 ml-auto w-[96%] p-[5px] sm:p-2"
+              className="polaroid relative z-10 ml-auto w-[96%] p-[5px] sm:p-2"
               style={{ ["--r0" as string]: "-4deg", ["--r1" as string]: "-1.5deg", ["--dy" as string]: "14px" }}
             >
               <Image

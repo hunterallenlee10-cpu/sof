@@ -4,7 +4,7 @@ import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import { flushSync } from "react-dom";
 import { Search, X } from "lucide-react";
 import SectionHeading from "../ui/SectionHeading";
-import { LISTED_LINE, SHOPS, SHOP_CLAIM, type Shop } from "@/lib/shops";
+import { LISTED_LINE, SHOPS, type Shop } from "@/lib/shops";
 
 const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 const norm = (s: string) => s.toLowerCase().replace(/['’.()!&-]/g, "").replace(/\s+/g, " ").trim();
@@ -26,6 +26,7 @@ function ShopPill({ shop }: { shop: Shop }) {
 }
 
 export default function ShopsDirectory({ headingAs = "h2" }: { headingAs?: "h1" | "h2" }) {
+  const Sub = headingAs === "h1" ? "h2" : "h3";
   const [query, setQuery] = useState("");
   // On phones the full A to Z list is very long, so it starts at A to C with a "Show all" button.
   // Every name stays in the HTML (hidden with CSS on small screens only).
@@ -72,7 +73,7 @@ export default function ShopsDirectory({ headingAs = "h2" }: { headingAs?: "h1" 
   const letters = new Set(SHOPS.map((s) => s.letter));
 
   return (
-    <section id="shops" aria-labelledby="shops-title" className="section-y">
+    <section id="shops" aria-labelledby="shops-title" className="section-y cv">
       <div className="container-x">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
@@ -155,10 +156,10 @@ export default function ShopsDirectory({ headingAs = "h2" }: { headingAs?: "h1" 
                 id={`letter-${letter}`}
                 className={`mb-6 scroll-mt-[132px] break-inside-avoid ${collapsed && gi >= PREVIEW_GROUPS ? "max-sm:hidden" : ""}`}
               >
-                <h3 className="mb-2 flex items-center gap-3 font-display text-2xl font-bold text-brick">
+                <Sub className="mb-2 flex items-center gap-3 font-display text-2xl font-bold text-brick">
                   {letter}
                   <span aria-hidden="true" className="h-px flex-1 bg-line" />
-                </h3>
+                </Sub>
                 <ul className="grid gap-1.5">
                   {shops.map((s) => (
                     <ShopPill key={s.id} shop={s} />

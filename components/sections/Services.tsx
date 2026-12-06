@@ -17,7 +17,7 @@ const SERVICES: { name: ServiceName; copy: string; photo?: Photo }[] = [
 
 export default function Services() {
   return (
-    <section id="services" aria-labelledby="services-title" className="section-y">
+    <section id="services" aria-labelledby="services-title" className="section-y cv">
       <Carousel
         id="services-row"
         label="services"

@@ -10,7 +10,7 @@ export default function Reviews() {
   const r = 52;
   const c = 2 * Math.PI * r;
   return (
-    <section aria-labelledby="reviews-title" className="section-y border-t border-line">
+    <section aria-labelledby="reviews-title" className="section-y border-t border-line cv">
       <div className="container-x">
         <div className="paper relative grid items-center gap-8 overflow-hidden rounded-[10px] p-6 sm:p-10 md:grid-cols-[auto_minmax(0,1fr)] md:gap-12 lg:p-14">
           <div className="relative mx-auto size-[168px] sm:size-[196px]" aria-hidden="true">

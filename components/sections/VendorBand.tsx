@@ -7,7 +7,7 @@ import { PHOTOS } from "@/lib/photos";
 export default function VendorBand({ headingAs = "h2" }: { headingAs?: "h1" | "h2" }) {
   const H = headingAs;
   return (
-    <section id="sell" aria-labelledby="sell-title" className="section-y border-t border-line bg-board/45">
+    <section id="sell" aria-labelledby="sell-title" className="section-y border-t border-line bg-board/45 cv">
       <div className="container-x grid items-center gap-12 md:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-16">
         <figure className="relative mx-auto w-full max-w-[340px] -rotate-3">
           {/* a pushpin, the way it hangs on the market wall */}

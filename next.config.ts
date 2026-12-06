@@ -10,8 +10,8 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
     qualities: [60, 70, 75, 80],
-    deviceSizes: [375, 640, 750, 828, 1080, 1280, 1920],
-    imageSizes: [96, 160, 240, 320, 420, 560],
+    deviceSizes: [640, 828, 1080, 1440, 1920],
+    imageSizes: [160, 320, 480],
     minimumCacheTTL: 2678400, // 31 days: the photos are content-hashed static imports
   },
   async headers() {

@@ -18,10 +18,10 @@ const QUICK = [
 
 export default function SiteFooter() {
   return (
-    <footer id="site-footer" className="board border-t border-line pb-28 lg:pb-0">
+    <footer id="site-footer" className="board border-t border-line pb-28 lg:pb-0 cv">
       <div className="container-x grid gap-10 pt-16 pb-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-14 lg:pt-20">
         <div>
-          <Link href="/" className="inline-flex min-h-11 items-center text-[1.75rem]" aria-label="Shepherd's Old Field Market, home">
+          <Link href="/" className="inline-flex min-h-11 items-center text-[1.75rem]">
             <Wordmark />
           </Link>
           <p className="mt-3 font-display text-xl font-semibold">{BUSINESS.welcome}</p>

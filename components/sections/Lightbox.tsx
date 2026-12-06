@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { PHOTOS } from "@/lib/photos";
 import type { GalleryItem } from "@/lib/gallery";
@@ -57,7 +58,8 @@ export default function Lightbox({
   const btn =
     "inline-flex size-12 items-center justify-center rounded-full bg-chalk/95 text-ink transition-[background-color,transform] hover:bg-chalk active:scale-95";
 
-  return (
+  // Rendered on <body>, so the gallery section's content-visibility containment can never box it in.
+  return createPortal(
     <div
       ref={ref}
       role="dialog"
@@ -107,6 +109,7 @@ export default function Lightbox({
           <ChevronRight aria-hidden="true" className="size-5" strokeWidth={1.5} />
         </button>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

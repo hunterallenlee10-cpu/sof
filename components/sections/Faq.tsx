@@ -6,7 +6,7 @@ import { BUSINESS } from "@/lib/business";
 
 export default function Faq() {
   return (
-    <section id="faq" aria-labelledby="faq-title" className="section-y border-t border-line">
+    <section id="faq" aria-labelledby="faq-title" className="section-y border-t border-line cv">
       <div className="container-x grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-16">
         <div>
           <p className="eyebrow mb-4">Good to know</p>

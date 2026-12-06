@@ -8,7 +8,7 @@ import { PHOTOS } from "@/lib/photos";
 export default function FinalCta() {
   const p = PHOTOS.storefront;
   return (
-    <section aria-labelledby="final-title" className="section-y pt-0">
+    <section aria-labelledby="final-title" className="section-y pt-0 cv">
       <div className="container-x">
         <div className="on-dark relative isolate overflow-hidden rounded-[12px] bg-ink text-cream">
           <Image

@@ -7,12 +7,12 @@ import { BOTANIC_ORDER_URL } from "@/lib/business";
 import { PHOTOS } from "@/lib/photos";
 
 /** A small kitchen card: square image left, words right. Same size for every kitchen. */
-function Kitchen({ media, name, copy, children }: { media: React.ReactNode; name: string; copy: string; children?: React.ReactNode }) {
+function Kitchen({ media, name, copy, children, as: H = "h3" }: { media: React.ReactNode; name: string; copy: string; children?: React.ReactNode; as?: "h2" | "h3" }) {
   return (
     <article className="board lift group grid grid-cols-[minmax(0,5fr)_minmax(0,6fr)] items-center gap-5 rounded-[8px] p-3.5 sm:p-4">
       <div className="aspect-square">{media}</div>
       <div className="pr-1">
-        <h3 className="t-h3">{name}</h3>
+        <H className="t-h3">{name}</H>
         <p className="mt-1.5 text-ink/85">{copy}</p>
         {children}
       </div>
@@ -21,8 +21,9 @@ function Kitchen({ media, name, copy, children }: { media: React.ReactNode; name
 }
 
 export default function EatAndDrink({ headingAs = "h2" }: { headingAs?: "h1" | "h2" }) {
+  const Sub = headingAs === "h1" ? "h2" : "h3";
   return (
-    <section id="eat-and-drink" aria-labelledby="eat-title" className="section-y border-t border-line">
+    <section id="eat-and-drink" aria-labelledby="eat-title" className="section-y border-t border-line cv">
       <div className="container-x">
         <SectionHeading
           as={headingAs}
@@ -48,7 +49,7 @@ export default function EatAndDrink({ headingAs = "h2" }: { headingAs?: "h1" | "
             <div className="mt-5 flex flex-col gap-4 px-1 pb-1 sm:mt-6 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <p className="text-[0.8125rem] font-semibold tracking-[0.12em] text-muted uppercase">Inside, ground floor</p>
-                <h3 className="mt-1 text-[1.875rem] leading-[1.05] font-bold sm:text-[2.125rem]">Botanic Deli and Cafe</h3>
+                <Sub className="mt-1 text-[1.875rem] leading-[1.05] font-bold sm:text-[2.125rem]">Botanic Deli and Cafe</Sub>
                 <p className="mt-2 max-w-[32rem] text-[1.0625rem] text-ink/85">
                   Fresh salads, handcrafted sandwiches and seasonal soups, with vegetarian and vegan options.
                 </p>
@@ -67,6 +68,7 @@ export default function EatAndDrink({ headingAs = "h2" }: { headingAs?: "h1" | "
 
           <div className="grid content-start gap-5 sm:grid-cols-2 lg:grid-cols-1 lg:gap-6">
             <Kitchen
+              as={Sub}
               name="Bowl 29"
               copy="Fusion bowls, made to order."
               media={<Pic photo={PHOTOS.bowl} zoom sizes="(min-width: 1024px) 200px, (min-width: 640px) 22vw, 40vw" className="h-full" />}
@@ -77,6 +79,7 @@ export default function EatAndDrink({ headingAs = "h2" }: { headingAs?: "h1" | "
             </Kitchen>
 
             <Kitchen
+              as={Sub}
               name="Juice Buzz"
               copy="Juice, right inside the market."
               media={<DesignedTile name="Juice Buzz" icon={Citrus} tone="mustard" size="sm" />}

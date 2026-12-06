@@ -108,7 +108,7 @@ export default function GiftFinder() {
       id="gift-finder"
       ref={sectionRef}
       aria-labelledby="gift-title"
-      className="section-y border-y border-line bg-board/50"
+      className="section-y border-y border-line bg-board/50 cv"
       onClick={stopCycle}
       onKeyDown={stopCycle}
     >

@@ -57,7 +57,7 @@ export default function Gallery() {
   };
 
   return (
-    <section id="gallery" aria-labelledby="gallery-title" className="section-y border-t border-line">
+    <section id="gallery" aria-labelledby="gallery-title" className="section-y border-t border-line cv">
       <div className="container-x">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading id="gallery-title" eyebrow="Inside the market" title="Brick floors, tin roofs, good finds." />

@@ -13,7 +13,7 @@ const TIMELINE = [
 export default function LumberyardStory({ headingAs = "h2" }: { headingAs?: "h1" | "h2" }) {
   const H = headingAs;
   return (
-    <section id="story" aria-labelledby="story-title" className="section-y border-t border-line bg-board/45">
+    <section id="story" aria-labelledby="story-title" className="section-y border-t border-line bg-board/45 cv">
       <div className="container-x grid items-start gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
         <div className="relative mx-auto w-full max-w-[500px] lg:sticky lg:top-24">
           <figure className="polaroid -rotate-[1.5deg]">

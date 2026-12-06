@@ -6,7 +6,7 @@ import LiveText from "../live/LiveText";
 import { PHOTOS } from "@/lib/photos";
 
 /** An event as a paper ticket: a stub with the day, a perforation, the details. */
-function Ticket({ stub, icon: Icon, title, children }: { stub: string; icon: LucideIcon; title: string; children: React.ReactNode }) {
+function Ticket({ stub, icon: Icon, title, children, as: H = "h3" }: { stub: string; icon: LucideIcon; title: string; children: React.ReactNode; as?: "h2" | "h3" }) {
   return (
     <li className="ticket grid grid-cols-[6.25rem_minmax(0,1fr)] sm:grid-cols-[7rem_minmax(0,1fr)]">
       <div className="ticket-stub flex flex-col items-center justify-center gap-2 px-2 py-5 text-center">
@@ -14,7 +14,7 @@ function Ticket({ stub, icon: Icon, title, children }: { stub: string; icon: Luc
         <span className="font-display text-[0.875rem] leading-[1.1] font-bold sm:text-[1.0625rem]">{stub}</span>
       </div>
       <div className="px-5 py-5 sm:px-6">
-        <h3 className="t-h3">{title}</h3>
+        <H className="t-h3">{title}</H>
         <p className="mt-1.5 text-ink/85">{children}</p>
       </div>
     </li>
@@ -28,8 +28,9 @@ function Ticket({ stub, icon: Icon, title, children }: { stub: string; icon: Luc
  */
 export default function HolidayBand({ headingAs = "h2" }: { headingAs?: "h1" | "h2" }) {
   const H = headingAs;
+  const Sub = headingAs === "h1" ? "h2" : "h3";
   return (
-    <section id="events" aria-labelledby="events-title" className="section-y border-t border-line">
+    <section id="events" aria-labelledby="events-title" className="section-y border-t border-line cv">
       <div className="container-x">
         <div className="max-w-[46rem]">
           <p className="eyebrow mb-4">Events and holidays</p>
@@ -73,13 +74,13 @@ export default function HolidayBand({ headingAs = "h2" }: { headingAs?: "h1" | "
 
           <div>
             <ul className="grid gap-4">
-              <Ticket stub="First weekend" icon={CalendarDays} title="First Friday Weekend Sales">
+              <Ticket as={Sub} stub="First weekend" icon={CalendarDays} title="First Friday Weekend Sales">
                 Sales at select shops throughout the market. <LiveText k="ff" fallback="The first weekend of every month that includes a Friday." />
               </Ticket>
-              <Ticket stub="Wednesdays" icon={Trophy} title="Trivia Night">
+              <Ticket as={Sub} stub="Wednesdays" icon={Trophy} title="Trivia Night">
                 7 to 9 PM at Brudergarten. Indoors, teams of 2 to 6.
               </Ticket>
-              <Ticket stub="Thursdays" icon={Mic} title="Karaoke Night">
+              <Ticket as={Sub} stub="Thursdays" icon={Mic} title="Karaoke Night">
                 Every Thursday night at Brudergarten.
               </Ticket>
             </ul>

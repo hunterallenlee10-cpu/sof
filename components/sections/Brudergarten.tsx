@@ -17,11 +17,12 @@ const COASTERS = [
 
 export default function Brudergarten({ headingAs = "h2" }: { headingAs?: "h1" | "h2" }) {
   const H = headingAs;
+  const Sub = headingAs === "h1" ? "h2" : "h3";
   return (
     <section
       id="brudergarten"
       aria-labelledby="bru-title"
-      className="on-dark relative isolate overflow-hidden bg-night pt-[calc(var(--space-section)+1.5rem)] pb-[var(--space-section)] text-chalk"
+      className="on-dark cv relative isolate overflow-hidden bg-night pt-[calc(var(--space-section)+1.5rem)] pb-[var(--space-section)] text-chalk"
     >
       {/* night sky: a warm glow behind the lights, then the wire itself */}
       <div
@@ -82,14 +83,14 @@ export default function Brudergarten({ headingAs = "h2" }: { headingAs?: "h1" | 
 
         <div className="mt-12 grid gap-6 md:grid-cols-2 lg:mt-14 lg:grid-cols-[1fr_1fr_1.1fr] lg:gap-8">
           <div className="rounded-[8px] border border-chalk/15 p-5 sm:p-6">
-            <h3 className="t-h3 text-chalk">Beer garden hours</h3>
+            <Sub className="t-h3 text-chalk">Beer garden hours</Sub>
             <BrudergartenHours className="mt-3" />
           </div>
 
           {/* The chalkboard */}
           <div className="relative overflow-hidden rounded-[8px] border-[6px] border-[#5a3d27] bg-[#1d2420] p-5 shadow-[inset_0_0_40px_rgba(0,0,0,0.45)] sm:p-6">
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-30" style={{ backgroundImage: "var(--grain)" }} />
-            <h3 className="relative font-display text-[1.5rem] font-bold text-chalk">Every week</h3>
+            <Sub className="relative font-display text-[1.5rem] font-bold text-chalk">Every week</Sub>
             <ul className="relative mt-4 space-y-4">
               <li className="flex gap-3">
                 <Trophy aria-hidden="true" className="mt-1 size-5 shrink-0 text-amber" strokeWidth={1.5} />
